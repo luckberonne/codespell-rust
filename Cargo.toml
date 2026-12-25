@@ -1,0 +1,25 @@
+[package]
+name = "codespell"
+version = "2.4.3-dev"
+edition = "2024"
+rust-version = "1.88"
+description = "Unofficial Rust port of codespell, which fixes common misspellings in source code"
+license = "GPL-2.0-only"
+repository = "https://github.com/luckberonne/codespell-rust"
+publish = false
+
+[dependencies]
+# The user's patterns are Python `re` patterns: they need lookarounds, backreferences and atomic groups.
+fancy-regex = "0.16"
+# Character classes and the word pattern of the hot loop.
+regex = "1"
+# pyproject.toml and --toml. `preserve_order`: Python applies the keys in the order of the file.
+toml = { version = "0.9", features = ["preserve_order"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

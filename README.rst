@@ -1,3 +1,40 @@
+codespell, in Rust
+==================
+
+An unofficial, experimental port of `codespell <https://github.com/codespell-project/codespell>`_ to
+Rust: one binary with the options, configuration files, output and exit codes of the original at commit
+``b9b0cab``. The authors of codespell have no part in it. ::
+
+    cargo build --release
+    ./target/release/codespell README.rst
+
+Its output, exit codes and written files were compared with the original's on the same inputs, under
+Python 3.13 on Linux, and the original's own tests that use the command line were run against it. Its
+quirks and bugs are kept. What is missing or different:
+
+* ``-e`` (``--hard-encoding-detection``) is refused: it needs the Python library chardet.
+* In the patterns for ``--regex``, ``--ignore-regex``, ``--ignore-multiline-regex`` and
+  ``--uri-regex``, these end with an error: ``\N{name}``, conditional groups ``(?(1)...)``,
+  backreferences while ignoring case, groups nested more than 200 deep, and what the ``fancy-regex``
+  crate refuses.
+* The program's own patterns take lines of any length. One of yours that needs backtracking (a
+  lookaround or a backreference; ``\b`` next to combining marks and the like; ``$`` on text that ends in
+  a newline) may stop with an error on a very long line.
+* Character classes follow the Unicode version of the Rust crates, newer than that of Python 3.13.
+* Where the original ends with a Python traceback, only its last line is printed.
+* Standard input is read as in the ``C.UTF-8`` locale.
+* It has only been run on Linux.
+
+The licences are the original's: the program is under the GNU General Public License, version 2 only
+(``COPYING``), and the dictionaries, which are used unchanged and are inside the binary, are under
+`Creative Commons Attribution-Share-Alike 3.0 <https://creativecommons.org/licenses/by-sa/3.0/>`_.
+The binary also contains the crates ``regex``, ``fancy-regex`` and ``toml`` and those that they use, under
+their MIT licences.
+
+The Python original is still here, with its code unchanged, and its README follows.
+
+----
+
 codespell
 =========
 
